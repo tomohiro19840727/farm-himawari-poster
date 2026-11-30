@@ -89,7 +89,7 @@ export default function App() {
           }}
         >
           <h1
-            className="text-white text-[43pt] font-medium tracking-[0.03em] leading-none whitespace-nowrap"
+            className="text-white text-[48pt] font-medium tracking-[0.03em] leading-none whitespace-nowrap"
             style={{
               filter: 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.9))',
               transform: 'scaleY(1.35)',
