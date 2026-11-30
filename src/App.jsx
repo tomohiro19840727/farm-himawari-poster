@@ -1,6 +1,26 @@
 import React from 'react';
 
 export default function App() {
+  const [isPreparingPrint, setIsPreparingPrint] = React.useState(false);
+
+  const handlePrint = async () => {
+    setIsPreparingPrint(true);
+
+    try {
+      await document.fonts.ready;
+      const images = Array.from(
+        document.querySelectorAll('#poster-canvas img'),
+      );
+      await Promise.all(images.map((image) => image.decode()));
+      window.print();
+    } catch (error) {
+      console.error('PDF印刷の準備に失敗しました。', error);
+      window.alert('画像またはフォントを読み込めませんでした。再読み込みしてから、もう一度お試しください。');
+    } finally {
+      setIsPreparingPrint(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-neutral-900 py-8 flex flex-col items-center justify-center print:p-0 print:bg-white">
       
@@ -10,10 +30,11 @@ export default function App() {
           ※赤い枠は仕上がり目安線です（PDF保存時は自動で消えます）
         </span>
         <button
-          onClick={() => window.print()}
-          className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold rounded-lg shadow-lg cursor-pointer transition"
+          onClick={handlePrint}
+          disabled={isPreparingPrint}
+          className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-neutral-950 font-bold rounded-lg shadow-lg cursor-pointer transition"
         >
-          PDFとして保存 / 印刷
+          {isPreparingPrint ? '印刷を準備中...' : 'PDFとして保存 / 印刷'}
         </button>
       </div>
 
@@ -24,7 +45,7 @@ export default function App() {
       >
         {/* 1. 背景写真レイヤー */}
         <img
-          src="/images/farm_himawari_notext_noqr.png"
+          src="/images/farm-himawari-background.png"
           alt="FARMひまわり ポスター背景"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
@@ -34,23 +55,25 @@ export default function App() {
 
         {/* 3. 右上ロゴ：「FARMひまわり」 */}
         <header
-          className="absolute top-[14mm] right-[14mm] z-10"
+          className="absolute top-[2mm] right-[6mm] z-10"
         >
           <div className="flex items-baseline drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
             <span
-              className="bg-clip-text text-transparent text-[23pt] font-bold tracking-[0.02em]"
+              className="bg-clip-text text-transparent text-[19pt] font-bold tracking-[0.02em]"
               style={{
                 fontFamily: "'Oswald', sans-serif",
-                backgroundImage: 'linear-gradient(180deg, #80520A 0%, #D99C00 55%, #FFF000 100%)',
+                backgroundImage: 'linear-gradient(180deg, #80520A 0%, #F2C400 55%, #FFFBD1 100%)',
+                transform: 'skewX(-10deg)',
               }}
             >
               FARM
             </span>
             <span
-              className="bg-clip-text text-transparent text-[22pt] font-bold tracking-[-0.02em] ml-[1mm]"
+              className="bg-clip-text text-transparent text-[18pt] font-normal tracking-[-0.02em] ml-[1mm]"
               style={{
-                fontFamily: "'BIZ UDPGothic', sans-serif",
-                backgroundImage: 'linear-gradient(180deg, #80520A 0%, #D99C00 55%, #FFF000 100%)',
+                fontFamily: "'Noto Sans JP', sans-serif",
+                backgroundImage: 'linear-gradient(180deg, #80520A 0%, #F2C400 55%, #FFFBD1 100%)',
+                transform: 'skewX(-10deg)',
               }}
             >
               ひまわり
@@ -60,15 +83,16 @@ export default function App() {
 
         {/* 4. 下部メインキャッチコピー：「農業って、かっこいい」 */}
         <main
-          className="absolute bottom-[43mm] inset-x-0 z-10 flex justify-center px-[10mm]"
+          className="absolute bottom-[54mm] inset-x-0 z-10 flex justify-center px-[10mm]"
           style={{
             fontFamily: "'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif",
           }}
         >
           <h1
-            className="text-white text-[39pt] font-medium tracking-[0.03em] leading-none whitespace-nowrap"
+            className="text-white text-[43pt] font-medium tracking-[0.03em] leading-none whitespace-nowrap"
             style={{
-              textShadow: '0 4px 16px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95)',
+              filter: 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.9))',
+              transform: 'scaleY(1.35)',
             }}
           >
             {Array.from('農業って、かっこいい').map((character, index) => (
