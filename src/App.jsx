@@ -83,7 +83,7 @@ export default function App() {
 
         {/* 4. 下部メインキャッチコピー：「農業って、かっこいい」 */}
         <main
-          className="absolute bottom-[43mm] inset-x-0 z-10 flex justify-center px-[10mm]"
+          className="absolute bottom-[54mm] inset-x-0 z-10 flex justify-center px-[10mm]"
           style={{
             fontFamily: "'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif",
           }}
