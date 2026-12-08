@@ -57,27 +57,31 @@ export default function App() {
         <header
           className="absolute top-[2mm] right-[6mm] z-10"
         >
-          <div className="flex items-baseline drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
-            <span
-              className="bg-clip-text text-transparent text-[19pt] font-bold tracking-[0.02em]"
-              style={{
-                fontFamily: "'Oswald', sans-serif",
-                backgroundImage: 'linear-gradient(180deg, #80520A 0%, #F2C400 55%, #FFFBD1 100%)',
-                transform: 'skewX(-10deg)',
-              }}
-            >
-              FARM
-            </span>
-            <span
-              className="bg-clip-text text-transparent text-[18pt] font-normal tracking-[-0.02em] ml-[1mm]"
-              style={{
-                fontFamily: "'Noto Sans JP', sans-serif",
-                backgroundImage: 'linear-gradient(180deg, #80520A 0%, #F2C400 55%, #FFFBD1 100%)',
-                transform: 'skewX(-10deg)',
-              }}
-            >
-              ひまわり
-            </span>
+          <div className="flex items-start text-[#E32636] drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+            {Array.from('FARMひまわり').map((character, index) => {
+              const distanceFromCenter = Math.abs(index - 3.5);
+
+              return (
+                <span
+                  key={index}
+                  className={`inline-block leading-none ${
+                    index < 4
+                      ? 'text-[21pt] font-bold tracking-[0.01em]'
+                      : 'text-[18pt] font-black tracking-[-0.04em]'
+                  } ${index === 4 ? 'ml-[1mm]' : ''}`}
+                  style={{
+                    fontFamily:
+                      index < 4
+                        ? "'Oswald', sans-serif"
+                        : "'Noto Sans JP', sans-serif",
+                    transform: `scaleY(${(1 + distanceFromCenter ** 2 * 0.015).toFixed(2)})`,
+                    transformOrigin: 'center top',
+                  }}
+                >
+                  {character}
+                </span>
+              );
+            })}
           </div>
         </header>
 
