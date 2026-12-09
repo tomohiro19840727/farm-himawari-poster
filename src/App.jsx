@@ -57,25 +57,30 @@ export default function App() {
         <header
           className="absolute top-[2mm] right-[6mm] z-10"
         >
-          <div className="flex items-start text-[#E32636] drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+          <div className="flex items-start text-[#C6001D] drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
             {Array.from('FARMひまわり').map((character, index) => {
               const distanceFromCenter = Math.abs(index - 3.5);
+              const isJapanese = index >= 4;
+              const fontSize = isJapanese ? 18 : 21;
+              const archProgress = (distanceFromCenter / 3.5) ** 2;
+              const targetHeight = 20 + archProgress * 3;
 
               return (
                 <span
                   key={index}
                   className={`inline-block leading-none ${
-                    index < 4
+                    !isJapanese
                       ? 'text-[21pt] font-bold tracking-[0.01em]'
                       : 'text-[18pt] font-black tracking-[-0.04em]'
-                  } ${index === 4 ? 'ml-[1mm]' : ''}`}
+                  }`}
                   style={{
                     fontFamily:
-                      index < 4
-                        ? "'Oswald', sans-serif"
-                        : "'Noto Sans JP', sans-serif",
-                    transform: `scaleY(${(1 + distanceFromCenter ** 2 * 0.015).toFixed(2)})`,
+                      isJapanese
+                        ? "'Noto Sans JP', sans-serif"
+                        : "'Oswald', sans-serif",
+                    transform: `scaleX(${isJapanese ? 0.78 : 1}) scaleY(${(targetHeight / fontSize).toFixed(3)})`,
                     transformOrigin: 'center top',
+                    marginRight: isJapanese ? '-0.22em' : undefined,
                   }}
                 >
                   {character}
