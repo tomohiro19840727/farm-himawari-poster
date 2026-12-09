@@ -1,8 +1,75 @@
 import React from 'react';
 
-const logoArchDisplacementMap = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><defs><linearGradient id="curve" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#808080"/><stop offset="12.5%" stop-color="#80B880"/><stop offset="25%" stop-color="#80DF80"/><stop offset="37.5%" stop-color="#80F780"/><stop offset="50%" stop-color="#80FF80"/><stop offset="62.5%" stop-color="#80F780"/><stop offset="75%" stop-color="#80DF80"/><stop offset="87.5%" stop-color="#80B880"/><stop offset="100%" stop-color="#808080"/></linearGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="white" stop-opacity="0"/><stop offset="45%" stop-color="white" stop-opacity="0"/><stop offset="70%" stop-color="white" stop-opacity="0.5"/><stop offset="100%" stop-color="white" stop-opacity="1"/></linearGradient><mask id="fadeMask"><rect width="100%" height="100%" fill="url(#fade)"/></mask></defs><rect width="100%" height="100%" fill="#808080"/><rect width="100%" height="100%" fill="url(#curve)" mask="url(#fadeMask)"/></svg>',
-)}`
+const logoGlyphs = [
+  {
+    character: 'F',
+    x: 1.78,
+    scaleY: 1.113,
+    font: "'Oswald', sans-serif",
+    fontWeight: 700,
+    topOffset: 33.5,
+  },
+  {
+    character: 'A',
+    x: 13.21,
+    scaleY: 1.079,
+    font: "'Oswald', sans-serif",
+    fontWeight: 700,
+    topOffset: 33.5,
+  },
+  {
+    character: 'R',
+    x: 28.82,
+    scaleY: 1.042,
+    font: "'Oswald', sans-serif",
+    fontWeight: 700,
+    topOffset: 33.5,
+  },
+  {
+    character: 'M',
+    x: 45.88,
+    scaleY: 1.014,
+    font: "'Oswald', sans-serif",
+    fontWeight: 700,
+    topOffset: 33.5,
+  },
+  {
+    character: 'ひ',
+    x: 66.86,
+    scaleY: 1.029,
+    font: "'Noto Sans JP', sans-serif",
+    fontWeight: 900,
+    topOffset: 32.5,
+    textLength: 19,
+  },
+  {
+    character: 'ま',
+    x: 84.26,
+    scaleY: 1.048,
+    font: "'Noto Sans JP', sans-serif",
+    fontWeight: 900,
+    topOffset: 32.5,
+    textLength: 19,
+  },
+  {
+    character: 'わ',
+    x: 103.33,
+    scaleY: 1.086,
+    font: "'Noto Sans JP', sans-serif",
+    fontWeight: 900,
+    topOffset: 32.5,
+    textLength: 19,
+  },
+  {
+    character: 'り',
+    x: 122.35,
+    scaleY: 1.14,
+    font: "'Noto Sans JP', sans-serif",
+    fontWeight: 900,
+    topOffset: 32.5,
+    textLength: 19,
+  },
+];
 
 export default function App() {
   const [isPreparingPrint, setIsPreparingPrint] = React.useState(false);
@@ -57,84 +124,47 @@ export default function App() {
         {/* 2. 文字を読みやすくするための上下グラデーション */}
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/30 via-transparent to-black/50" />
 
-        <svg aria-hidden="true" className="absolute h-0 w-0">
-          <defs>
-            <filter
-              id="farm-himawari-bottom-arch"
-              x="-0.1"
-              y="-0.15"
-              width="1.2"
-              height="1.3"
-              filterUnits="objectBoundingBox"
-              primitiveUnits="objectBoundingBox"
-              colorInterpolationFilters="sRGB"
-            >
-              <feImage
-                href={logoArchDisplacementMap}
-                x="0"
-                y="0"
-                width="1"
-                height="1"
-                preserveAspectRatio="none"
-                result="archMap"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="archMap"
-                scale="0.06"
-                xChannelSelector="R"
-                yChannelSelector="G"
-              />
-            </filter>
-          </defs>
-        </svg>
-
         {/* 3. 右上ロゴ：「FARMひまわり」 */}
         <header
           className="absolute top-[2mm] print:top-[4mm] right-[6mm] z-10"
         >
-          <div
-            className="flex items-start text-[#EB0022]"
-            style={{
-              filter:
-                'url(#farm-himawari-bottom-arch) drop-shadow(0 2px 6px rgba(0,0,0,0.85))',
-            }}
+          <svg
+            role="img"
+            aria-label="FARMひまわり"
+            width="143"
+            height="52"
+            viewBox="0 0 143 52"
+            className="block overflow-visible"
+            style={{ filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.85))' }}
           >
-            {Array.from('FARMひまわり').map((character, index) => {
-              const isJapanese = index >= 4;
-              const fontSize = isJapanese ? 18 : 21;
-              const marginRight = isJapanese
-                ? index === 4
-                  ? '-0.28667em'
-                  : index === 7
-                    ? '-0.15333em'
-                    : '-0.22em'
-                : undefined;
-
-              return (
-                <span
-                  key={index}
-                  className={`inline-block leading-none ${
-                    !isJapanese
-                      ? 'text-[21pt] font-bold tracking-[0.01em]'
-                      : 'text-[18pt] font-black tracking-[0.015em]'
-                  }`}
-                  style={{
-                    fontFamily:
-                      isJapanese
-                        ? "'Noto Sans JP', sans-serif"
-                        : "'Oswald', sans-serif",
-                    transform: `scaleX(${isJapanese ? 0.78 : 1}) scaleY(${(21 / fontSize).toFixed(3)})`,
-                    transformOrigin: isJapanese ? 'left top' : 'center top',
-                    marginLeft: index === 4 ? '1px' : undefined,
-                    marginRight,
-                  }}
-                >
-                  {character}
-                </span>
-              );
-            })}
-          </div>
+            <g fill="#EB0022" fontSize="21pt">
+              {logoGlyphs.map(
+                ({
+                  character,
+                  x,
+                  scaleY,
+                  font,
+                  fontWeight,
+                  topOffset,
+                  textLength,
+                }) => (
+                  <g
+                    key={character}
+                    transform={`translate(${x} 2.45) scale(1 ${scaleY}) translate(0 ${topOffset})`}
+                  >
+                    <text
+                      fontFamily={font}
+                      fontWeight={fontWeight}
+                      textLength={textLength}
+                      lengthAdjust={textLength ? 'spacingAndGlyphs' : undefined}
+                    >
+                      {character}
+                    </text>
+                  </g>
+                ),
+              )}
+            </g>
+          </svg>
         </header>
 
         {/* 4. 下部メインキャッチコピー：「農業って、かっこいい」 */}
