@@ -94,7 +94,7 @@ export default function App() {
           className="absolute top-[2mm] print:top-[4mm] right-[6mm] z-10"
         >
           <div
-            className="flex items-start text-[#C6001D]"
+            className="flex items-start text-[#EB0022]"
             style={{
               filter:
                 'url(#farm-himawari-bottom-arch) drop-shadow(0 2px 6px rgba(0,0,0,0.85))',
