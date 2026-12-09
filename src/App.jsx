@@ -91,7 +91,7 @@ export default function App() {
 
         {/* 3. 右上ロゴ：「FARMひまわり」 */}
         <header
-          className="absolute top-[2mm] right-[6mm] z-10"
+          className="absolute top-[2mm] print:top-[4mm] right-[6mm] z-10"
         >
           <div
             className="flex items-start text-[#C6001D]"
