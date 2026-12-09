@@ -67,7 +67,7 @@ export default function App() {
             className="block overflow-visible"
             style={{ filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.85))' }}
           >
-            <g fill="#FF4D3D">
+            <g fill="#F63135">
               {logoGlyphPaths.map(({ character, path, offsetY }) => (
                 <path
                   key={character}
