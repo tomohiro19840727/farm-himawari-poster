@@ -1,75 +1,5 @@
 import React from 'react';
-
-const logoGlyphs = [
-  {
-    character: 'F',
-    x: 1.78,
-    scaleY: 1.113,
-    font: "'Oswald', sans-serif",
-    fontWeight: 700,
-    topOffset: 33.5,
-  },
-  {
-    character: 'A',
-    x: 13.21,
-    scaleY: 1.079,
-    font: "'Oswald', sans-serif",
-    fontWeight: 700,
-    topOffset: 33.5,
-  },
-  {
-    character: 'R',
-    x: 28.82,
-    scaleY: 1.042,
-    font: "'Oswald', sans-serif",
-    fontWeight: 700,
-    topOffset: 33.5,
-  },
-  {
-    character: 'M',
-    x: 45.88,
-    scaleY: 1.014,
-    font: "'Oswald', sans-serif",
-    fontWeight: 700,
-    topOffset: 33.5,
-  },
-  {
-    character: 'ひ',
-    x: 66.86,
-    scaleY: 1.029,
-    font: "'Noto Sans JP', sans-serif",
-    fontWeight: 900,
-    topOffset: 32.5,
-    textLength: 19,
-  },
-  {
-    character: 'ま',
-    x: 84.26,
-    scaleY: 1.048,
-    font: "'Noto Sans JP', sans-serif",
-    fontWeight: 900,
-    topOffset: 32.5,
-    textLength: 19,
-  },
-  {
-    character: 'わ',
-    x: 103.33,
-    scaleY: 1.086,
-    font: "'Noto Sans JP', sans-serif",
-    fontWeight: 900,
-    topOffset: 32.5,
-    textLength: 19,
-  },
-  {
-    character: 'り',
-    x: 122.35,
-    scaleY: 1.14,
-    font: "'Noto Sans JP', sans-serif",
-    fontWeight: 900,
-    topOffset: 32.5,
-    textLength: 19,
-  },
-];
+import { logoGlyphPaths } from './logoGlyphPaths.js';
 
 export default function App() {
   const [isPreparingPrint, setIsPreparingPrint] = React.useState(false);
@@ -137,32 +67,14 @@ export default function App() {
             className="block overflow-visible"
             style={{ filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.85))' }}
           >
-            <g fill="#EB0022" fontSize="21pt">
-              {logoGlyphs.map(
-                ({
-                  character,
-                  x,
-                  scaleY,
-                  font,
-                  fontWeight,
-                  topOffset,
-                  textLength,
-                }) => (
-                  <g
-                    key={character}
-                    transform={`translate(${x} 2.45) scale(1 ${scaleY}) translate(0 ${topOffset})`}
-                  >
-                    <text
-                      fontFamily={font}
-                      fontWeight={fontWeight}
-                      textLength={textLength}
-                      lengthAdjust={textLength ? 'spacingAndGlyphs' : undefined}
-                    >
-                      {character}
-                    </text>
-                  </g>
-                ),
-              )}
+            <g fill="#EB0022">
+              {logoGlyphPaths.map(({ character, path, offsetY }) => (
+                <path
+                  key={character}
+                  d={path}
+                  transform={`translate(0 ${offsetY})`}
+                />
+              ))}
             </g>
           </svg>
         </header>
